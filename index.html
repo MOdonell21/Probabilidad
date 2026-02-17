@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Probabilidad</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px;
+            background-color: #1f3c88;
+            color: white;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 40px;
+        }
+
+        .nombre {
+            margin-top: 10px;
+            font-size: 18px;
+        }
+
+        .contenedor {
+            display: flex;
+            height: calc(100vh - 120px);
+        }
+
+        .seccion {
+            flex: 1;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .izquierda {
+            background-color: #ffffff;
+            border-right: 1px solid #ccc;
+        }
+
+        .centro {
+            background-color: #f9fafc;
+            border-right: 1px solid #ccc;
+        }
+
+        .derecha {
+            background-color: #ffffff;
+        }
+
+        h2 {
+            text-align: center;
+            color: #1f3c88;
+        }
+
+        /* Calendario */
+        .calendario table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        .calendario th,
+        .calendario td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            font-size: 14px;
+        }
+
+        .calendario th {
+            background-color: #1f3c88;
+            color: white;
+        }
+
+        .hoy {
+            background-color: #1f3c88;
+            color: white;
+            font-weight: bold;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Probabilidad</h1>
+        <div class="nombre">Maricela Guerrero M</div>
+    </header>
+
+    <div class="contenedor">
+
+        <!-- Sección izquierda -->
+        <div class="seccion izquierda">
+            <h2 id="titulo-calendario"></h2>
+            <div class="calendario">
+                <table id="tabla-calendario"></table>
+            </div>
+        </div>
+
+        <!-- Sección centro -->
+        <div class="seccion centro">
+            <h2>Trabajos</h2>
+        </div>
+
+        <!-- Sección derecha -->
+        <div class="seccion derecha">
+            <h2>Notas</h2>
+        </div>
+
+    </div>
+
+    <script>
+        const fecha = new Date();
+        const año = fecha.getFullYear();
+        const mes = fecha.getMonth();
+        const hoy = fecha.getDate();
+
+        const meses = [
+            "Enero","Febrero","Marzo","Abril","Mayo","Junio",
+            "Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"
+        ];
+
+        document.getElementById("titulo-calendario").innerText =
+            meses[mes] + " " + año;
+
+        const primerDia = new Date(año, mes, 1).getDay();
+        const diasEnMes = new Date(año, mes + 1, 0).getDate();
+
+        const tabla = document.getElementById("tabla-calendario");
+
+        const diasSemana = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+
+        let fila = "<tr>";
+        for (let d of diasSemana) {
+            fila += "<th>" + d + "</th>";
+        }
+        fila += "</tr>";
+        tabla.innerHTML += fila;
+
+        let contador = 1;
+        let filaDias = "<tr>";
+
+        for (let i = 0; i < primerDia; i++) {
+            filaDias += "<td></td>";
+        }
+
+        for (let i = primerDia; i < 7; i++) {
+            if (contador <= diasEnMes) {
+                if (contador === hoy) {
+                    filaDias += "<td class='hoy'>" + contador + "</td>";
+                } else {
+                    filaDias += "<td>" + contador + "</td>";
+                }
+                contador++;
+            }
+        }
+
+        filaDias += "</tr>";
+        tabla.innerHTML += filaDias;
+
+        while (contador <= diasEnMes) {
+            let filaNueva = "<tr>";
+            for (let i = 0; i < 7; i++) {
+                if (contador <= diasEnMes) {
+                    if (contador === hoy) {
+                        filaNueva += "<td class='hoy'>" + contador + "</td>";
+                    } else {
+                        filaNueva += "<td>" + contador + "</td>";
+                    }
+                    contador++;
+                } else {
+                    filaNueva += "<td></td>";
+                }
+            }
+            filaNueva += "</tr>";
+            tabla.innerHTML += filaNueva;
+        }
+    </script>
+
+</body>
+</html>
